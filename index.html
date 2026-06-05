@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彥蕙廳 - 婚前籌備與風格板</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                beige: {
+                  50: '#fdfbf7',
+                  100: '#f7f3eb',
+                  200: '#efeae0',
+                  300: '#dfd7ca',
+                  400: '#c5b7a5',
+                  500: '#a89480',
+                  600: '#8c7865',
+                  700: '#705e4e',
+                  800: '#54463a',
+                  900: '#3c3128',
+                },
+                gold: {
+                  light: '#ebd3b0',
+                  primary: '#bca374',
+                  dark: '#9c8152',
+                }
+              }
+            }
+          }
+        }
+    </script>
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Zen Maru Gothic (超可愛圓體), Mochiy Pop One (可愛日系風) & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Playfair+Display:ital,wght=0,400..900;1,400..900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        .font-cute {
+            font-family: 'Zen Maru Gothic', 'Mochiy Pop One', 'Noto Sans TC', sans-serif;
+            text-shadow: 2px 2px 0px rgba(112, 94, 78, 0.1);
+        }
+        .font-main {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        .font-serif-wedding {
+            font-family: 'Playfair Display', 'Noto Sans TC', serif;
+        }
+        /* 溫暖優雅米色漸層背景 */
+        .bg-beige-gradient {
+            background: linear-gradient(135deg, #fdfbf7 0%, #f6f1e8 50%, #eae3d5 100%);
+        }
+        /* 金色星光與花瓣飄落動畫 */
+        @keyframes floatLeaf {
+            0% {
+                transform: translateY(105vh) translateX(0px) rotate(0deg) scale(0.6);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(60px) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+        .leaf-particle {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 10;
+            animation: floatLeaf 14s linear infinite;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 霧面米色卡片 */
+        .glass-card {
+            background: rgba(253, 251, 247, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(239, 234, 224, 0.7);
+            box-shadow: 0 8px 32px rgba(140, 120, 101, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-beige-gradient min-h-screen font-main text-beige-800 antialiased overflow-x-hidden pb-12">
+
+    <div id="leaf-container" class="pointer-events-none fixed inset-0 z-10 overflow-hidden"></div>
+
+    <header class="relative overflow-hidden py-10 px-4 text-center">
+        <div class="max-w-4xl mx-auto relative z-20">
+            <div class="flex justify-center items-center space-x-2 text-gold-primary mb-2">
+                <i class="fas fa-sparkles animate-pulse text-xs"></i>
+                <span class="text-xs uppercase tracking-widest font-serif-wedding font-semibold">Our Eternal Journey</span>
+                <i class="fas fa-sparkles animate-pulse text-xs"></i>
+            </div>
+            
+            <!-- 可愛字體主標題（溫暖焦糖米與金色外框） -->
+            <h1 class="font-cute text-5xl md:text-6xl text-beige-700 tracking-wider mb-3 select-none transform hover:scale-105 transition duration-300">
+                彥蕙廳
+            </h1>
+            
+            <p class="text-beige-500 text-xs md:text-sm tracking-wide max-w-md mx-auto leading-relaxed">
+                專屬的婚禮籌備靈感庫與清單 🕊️ <br>
+                進度隨時自動儲存，下次打開自動為您呈現最新狀態！
+            </p>
+
+            <div class="mt-6 flex flex-wrap justify-center items-center gap-3">
+                <div class="glass-card px-4 py-1.5 rounded-full flex items-center space-x-2 text-xs text-beige-700 shadow-sm border border-beige-300">
+                    <span id="sync-status" class="flex items-center font-medium">
+                        <i class="fas fa-circle-notch animate-spin mr-1.5"></i>
+                        正在連線專屬空間...
+                    </span>
+                </div>
+                
+                <div class="glass-card px-4 py-1.5 rounded-full flex items-center space-x-2 text-xs shadow-sm border border-beige-300" id="room-badge-container">
+                    <span class="text-beige-400 font-medium" id="room-type-label">個人空間:</span>
+                    <span id="space-status" class="font-bold text-gold-primary">自動存檔中</span>
+                    <button id="btn-share-toggle" onclick="generateShareLink()" class="ml-1 text-beige-400 hover:text-gold-primary focus:outline-none transition-colors" title="建立共享網址，方便與老師同步討論">
+                        <i class="fas fa-share-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-beige-gradient to-transparent z-10"></div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 md:px-6 relative z-20">
+        
+        <!-- 頂部概覽卡片區 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <!-- 倒數計時卡片 -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group border-t-4 border-gold-primary">
+                <div class="absolute -right-6 -bottom-6 text-beige-300/10 text-8xl pointer-events-none group-hover:scale-110 transition duration-500">
+                    <i class="far fa-calendar-alt"></i>
+                </div>
+                <div class="relative z-10">
+                    <h3 class="text-beige-700 font-bold mb-2 flex items-center text-sm">
+                        <i class="far fa-star mr-2 text-gold-primary animate-spin" style="animation-duration: 6s;"></i> 婚禮大囍之日
+                    </h3>
+                    <div class="flex items-center space-x-2 mb-2">
+                        <input type="date" id="wedding-date" onchange="updateWeddingDate(this.value)" class="bg-transparent border-b border-beige-300 focus:border-gold-primary focus:outline-none text-lg font-bold text-beige-800">
+                    </div>
+                    <p id="countdown-text" class="text-xs text-beige-500 font-medium mb-3">請選擇預定婚禮日期 🕊️</p>
+                    
+                    <!-- 婚禮大囍之日進度條 -->
+                    <div class="mt-4">
+                        <div class="flex justify-between items-center text-[10px] text-beige-500 mb-1">
+                            <span>開啟備婚階段 ✨</span>
+                            <span id="countdown-progress-percent" class="font-bold text-gold-primary">進度: 0%</span>
+                            <span>甜蜜成婚 💍</span>
+                        </div>
+                        <div class="w-full bg-beige-200 rounded-full h-2.5 overflow-hidden shadow-inner relative">
+                            <div id="countdown-progress-bar" class="bg-gradient-to-r from-beige-400 to-gold-primary h-2.5 rounded-full transition-all duration-700" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 進度概覽卡片 -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group border-t-4 border-beige-500">
+                <div class="absolute -right-6 -bottom-6 text-beige-300/10 text-8xl pointer-events-none group-hover:scale-110 transition duration-500">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <div class="relative z-10">
+                    <h3 class="text-beige-700 font-bold mb-2 flex items-center text-sm">
+                        <i class="far fa-check-circle mr-2 text-gold-primary"></i> 籌備進度總覽
+                    </h3>
+                    <div class="text-3xl font-bold text-beige-800 mb-2" id="completion-rate">0%</div>
+                    <!-- 進度條 -->
+                    <div class="w-full bg-beige-200 rounded-full h-2.5 mb-2 overflow-hidden shadow-inner">
+                        <div id="completion-bar" class="bg-gradient-to-r from-beige-400 to-beige-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p class="text-[11px] text-beige-500" id="completion-detail">已完成 0 / 0 個項目</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- 左欄：籌備清單 (40%) -->
+            <section class="lg:col-span-5 space-y-6">
+                <div class="glass-card rounded-2xl p-6 border border-beige-300">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-lg font-bold text-beige-800 flex items-center">
+                            <i class="fas fa-clipboard-list text-beige-600 mr-2"></i>
+                            婚前準備事項
+                        </h2>
+                        <!-- 新增清單按鈕 -->
+                        <button onclick="openAddTaskModal()" class="bg-beige-600 hover:bg-beige-700 text-white rounded-full p-2 w-8 h-8 flex items-center justify-center transition shadow-sm">
+                            <i class="fas fa-plus text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- 分類過濾選單 -->
+                    <div class="flex space-x-1.5 overflow-x-auto pb-3 mb-4 no-scrollbar">
+                        <button onclick="filterTasks('all')" class="task-tab-btn px-3 py-1 text-xs rounded-full bg-beige-600 text-white font-medium transition whitespace-nowrap" id="tab-task-all">全部</button>
+                        <button onclick="filterTasks('pre')" class="task-tab-btn px-3 py-1 text-xs rounded-full bg-white text-beige-600 hover:bg-beige-100 font-medium transition border border-beige-300 whitespace-nowrap" id="tab-task-pre">婚前籌辦</button>
+                        <button onclick="filterTasks('shoot')" class="task-tab-btn px-3 py-1 text-xs rounded-full bg-white text-beige-600 hover:bg-beige-100 font-medium transition border border-beige-300 whitespace-nowrap" id="tab-task-shoot">婚紗與拍攝</button>
+                        <button onclick="filterTasks('wedding')" class="task-tab-btn px-3 py-1 text-xs rounded-full bg-white text-beige-600 hover:bg-beige-100 font-medium transition border border-beige-300 whitespace-nowrap" id="tab-task-wedding">宴客當天</button>
+                    </div>
+
+                    <!-- 清單容器 -->
+                    <div id="tasks-container" class="space-y-3 max-h-[500px] overflow-y-auto pr-1 no-scrollbar">
+                        <div class="text-center py-12 text-beige-400">
+                            <i class="fas fa-clipboard text-3xl mb-2 text-beige-200"></i>
+                            <p class="text-xs">正在載入清單...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右欄：風格討論與靈感板 (60%) -->
+            <section class="lg:col-span-7 space-y-6">
+                <div class="glass-card rounded-2xl p-6 border border-beige-300">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <div>
+                            <h2 class="text-lg font-bold text-beige-800 flex items-center">
+                                <i class="fas fa-palette text-beige-600 mr-2"></i>
+                                風格討論與靈感板
+                            </h2>
+                            <p class="text-xs text-beige-400 mt-1">上傳心儀的妝髮、色調及拍攝風格，方便老師直觀理解您的期望！</p>
+                        </div>
+                        <!-- 新增靈感按鈕 -->
+                        <button onclick="openAddInspirationModal()" class="bg-beige-600 hover:bg-beige-700 text-white px-4 py-2 rounded-full text-xs font-bold flex items-center space-x-1 shadow-sm transition">
+                            <i class="fas fa-plus mr-1"></i> 新增靈感卡
+                        </button>
+                    </div>
+
+                    <!-- 靈感類別選單 -->
+                    <div class="flex space-x-2 border-b border-beige-200 pb-3 mb-6 overflow-x-auto no-scrollbar">
+                        <button onclick="filterInspirations('all')" class="insp-tab-btn pb-2 px-1 text-sm font-bold border-b-2 border-beige-600 text-beige-600 transition whitespace-nowrap" id="tab-insp-all">
+                            全部靈感
+                        </button>
+                        <button onclick="filterInspirations('photoshoot')" class="insp-tab-btn pb-2 px-1 text-sm font-medium text-beige-500 hover:text-beige-600 transition whitespace-nowrap" id="tab-insp-photoshoot">
+                            📷 拍攝風格
+                        </button>
+                        <button onclick="filterInspirations('color')" class="insp-tab-btn pb-2 px-1 text-sm font-medium text-beige-500 hover:text-beige-600 transition whitespace-nowrap" id="tab-insp-color">
+                            🎨 色調搭配
+                        </button>
+                        <button onclick="filterInspirations('makeup')" class="insp-tab-btn pb-2 px-1 text-sm font-medium text-beige-500 hover:text-beige-600 transition whitespace-nowrap" id="tab-insp-makeup">
+                            💄 妝髮風格
+                        </button>
+                    </div>
+
+                    <!-- 靈感卡片網格 -->
+                    <div id="inspirations-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="col-span-2 text-center py-16 text-beige-400">
+                            <i class="far fa-image text-4xl mb-2 text-beige-200"></i>
+                            <p class="text-xs">尚未上傳風格靈感，立即點選「新增靈感卡」上傳吧！</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 1. 新增任務彈窗 -->
+    <div id="task-modal" class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            <button onclick="closeTaskModal()" class="absolute right-4 top-4 text-beige-400 hover:text-beige-600">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+            <h3 class="text-base font-bold text-beige-800 mb-4" id="task-modal-title">新增準備事項</h3>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-beige-500 mb-1">準備事項名稱 *</label>
+                    <input type="text" id="modal-task-name" placeholder="例: 訂購喜餅 / 挑選婚紗西裝" class="w-full px-4 py-2 rounded-xl border border-beige-300 focus:outline-none focus:ring-2 focus:ring-beige-500/20 text-xs text-beige-800">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-beige-500 mb-1">分類</label>
+                    <select id="modal-task-category" class="w-full px-4 py-2 rounded-xl border border-beige-300 focus:outline-none focus:ring-2 focus:ring-beige-500/20 text-xs text-beige-800">
+                        <option value="pre">婚前籌辦</option>
+                        <option value="shoot">婚紗與拍攝</option>
+                        <option value="wedding">宴客當天</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-beige-500 mb-1">備註/進度細節</label>
+                    <textarea id="modal-task-notes" rows="3" placeholder="填寫詳細的時程、負責人或注意事項..." class="w-full p-3 rounded-xl border border-beige-300 focus:outline-none focus:ring-2 focus:ring-beige-500/20 text-xs resize-none text-beige-800"></textarea>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-end space-x-2">
+                <button onclick="closeTaskModal()" class="px-4 py-2 rounded-full border border-beige-100 hover:bg-beige-50 text-xs font-bold text-beige-500 transition">
+                    取消
+                </button>
+                <button onclick="saveTask()" class="px-6 py-2 rounded-full bg-beige-600 hover:bg-beige-700 text-white text-xs font-bold transition shadow-sm">
+                    儲存事項
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 新增風格靈感彈窗 -->
+    <div id="inspiration-modal" class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+            <button onclick="closeInspirationModal()" class="absolute right-4 top-4 text-beige-400 hover:text-beige-600">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+            <h3 class="text-base font-bold text-beige-800 mb-4" id="insp-modal-title">新增風格與靈感</h3>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-beige-500 mb-1">靈感主題 *</label>
+                    <input type="text" id="modal-insp-title" placeholder="例: 美式復古戶外風、韓系透亮妝容" class="w-full px-4 py-2 rounded-xl border border-beige-300 focus:outline-none focus:ring-2 focus:ring-beige-500/20 text-xs text-beige-800">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-beige-500 mb-1">風格類型</label>
+                    <select id="modal-insp-category" class="w-full px-4 py-2 rounded-xl border border-beige-300 focus:outline-none focus:ring-2 focus:ring-beige-500/20 text-xs text-beige-800">
+                        <option value="photoshoot">📷 拍攝風格</option>
+                        <option value="color">🎨 色調搭配</option>
+                        <option value="makeup">💄 妝髮風格</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-beige-500 mb-1">圖片來源</label>
+                    <div class="flex border border-beige-300 rounded-xl overflow-hidden mb-2">
+                        <button type="button" id="btn-upload-mode" onclick="setImgSourceMode('upload')" class="flex-1 py-1.5 text-xs font-bold text-beige-600 bg-beige-100 transition">上傳圖片檔案</button>
+                        <button type="button" id="btn-url-mode" onclick="setImgSourceMode('url')" class="flex-1 py-1.5 text-xs font-bold text-beige-500 bg-white transition">貼上圖片網址</button>
+                    </div>
+
+                    <!-- 上傳檔案區面 -->
+                    <div id="div-upload-source" class="border-2 border-dashed border-beige-300 hover:border-beige-500 rounded-xl p-4 text-center cursor-pointer relative transition">
+                        <input type="file" id="modal-insp-file" accept="image/*" onchange="handleFileSelect(this)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                        <div id="file-upload-preview-container" class="hidden">
+                            <img id="file-upload-preview" src="" class="max-h-24 mx-auto rounded-lg mb-2 shadow-sm">
+                            <p class="text-xs text-beige-600 font-bold" id="file-upload-name">已選擇圖片</p>
+                        </div>
+                        <div id="file-upload-placeholder">
+                            <i class="far fa-images text-xl text-beige-500 opacity-60 mb-1"></i>
+                            <p class="text-xs text-beige-500">點擊選擇檔案</p>
+                            <p class="text-[10px] text-beige-400 mt-0.5">系統會自動無失真壓縮，確保載入快速</p>
+                        </div>
+                    </div>
+
+                    <!-- 貼上網址畫面 -->
+                    <div id="div-url-source" class="hidden">
+                        <input type="url" id="modal-insp-url" placeholder="請貼上圖片的網址 (例如 Pinterest / Unsplash 連結)..." class="w-full px-4 py-2 rounded-xl border border-beige-300 focus:outline-none focus:ring-2 focus:ring-beige-500/20 text-xs text-beige-800">
+                        <p class="text-[10px] text-beige-400 mt-1">提示：可使用網路公開的相簿圖片連結。</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-beige-500 mb-1">備註 / 與老師討論方向</label>
+                    <textarea id="modal-insp-notes" rows="3" placeholder="例: 底妝乾淨，眼影想要消腫的大地色系、不要過多亮片..." class="w-full p-3 rounded-xl border border-beige-300 focus:outline-none focus:ring-2 focus:ring-beige-500/20 text-xs resize-none text-beige-800"></textarea>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-end space-x-2">
+                <button onclick="closeInspirationModal()" class="px-4 py-2 rounded-full border border-beige-100 hover:bg-beige-50 text-xs font-bold text-beige-500 transition">
+                    取消
+                </button>
+                <button onclick="saveInspiration()" class="px-6 py-2 rounded-full bg-beige-600 hover:bg-beige-700 text-white text-xs font-bold transition shadow-sm">
+                    儲存靈感
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 訊息通知 -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-card bg-beige-600 text-white px-5 py-2.5 rounded-full flex items-center space-x-2 shadow-xl border border-beige-300">
+            <span id="toast-icon"><i class="fas fa-check-circle"></i></span>
+            <span id="toast-message" class="text-xs font-medium">提示訊息</span>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'yanhui-wedding';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
+            apiKey: "dummy-key",
+            authDomain: "dummy-auth",
+            projectId: "dummy-project",
+            storageBucket: "dummy-storage",
+            messagingSenderId: "dummy-sender",
+            appId: "dummy-app"
+        };
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        // 初始化 Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // 核心狀態
+        let weddingPlan = {
+            weddingDate: '',
+            checklist: [],
+            inspirations: []
+        };
+        let activeTaskTab = 'all';
+        let activeInspTab = 'all';
+        let currentUser = null;
+        let selectedFileBase64 = '';
+        let imageSourceMode = 'upload'; // 'upload' or 'url'
+
+        // 共享與儲存狀態管理
+        let isSharedMode = false;
+        let currentRoomId = '';
+
+        // 預設樣版資料 (初次載入時呈現給用戶)
+        const defaultWeddingPlan = {
+            weddingDate: '',
+            checklist: [
+                { id: 't1', category: 'pre', task: '決定婚宴場地 & 確定彥蕙廳檔期', done: true, notes: '非常重要！要早點卡位預約 彥蕙廳 🌟' },
+                { id: 't2', category: 'pre', task: '挑選婚紗工作室 & 簽約新娘秘書', done: false, notes: '要跟老師溝通喜好的風格，多看網路作品！' },
+                { id: 't3', category: 'shoot', task: '預約拍攝婚紗日期與攝影師', done: false, notes: '記得準備外拍道具、防蚊液與平底鞋。' },
+                { id: 't4', category: 'shoot', task: '討論拍攝色調與妝髮風格', done: false, notes: '把靈感板直接分享給新秘老師與攝影老師討論。' },
+                { id: 't5', category: 'wedding', task: '確認婚禮流程與彩排時間', done: false, notes: '和主持人、婚顧對好當天流程。' }
+            ],
+            inspirations: [
+                { 
+                    id: 'i1', 
+                    category: 'photoshoot', 
+                    title: '美式復古溫暖戶外風', 
+                    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80', 
+                    notes: '好喜歡這種自然牽手在大草原走動的逆光感！想要在下午三四點外拍。' 
+                },
+                { 
+                    id: 'i2', 
+                    category: 'color', 
+                    title: '溫潤燕麥色與奶油白', 
+                    image: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=400&q=80', 
+                    notes: '婚禮主色調想要以這種溫暖柔和的大地米色系為主，非常耐看清新。' 
+                }
+            ]
+        };
+
+        window.onload = async function() {
+            createLeaves(); // 生成金色星光飄零粒子
+
+            // 檢查 URL query 參數
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlId = urlParams.get('id');
+            if (urlId) {
+                isSharedMode = true;
+                currentRoomId = urlId;
+            }
+
+            try {
+                // Firebase 登入
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (err) {
+                console.error("Auth 錯誤，降級使用本機儲存模式: ", err);
+                showToast("⚠️ 無法連線至雲端，請檢查網路！", "warning");
+            }
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                currentUser = user;
+                
+                let docRef;
+                if (isSharedMode) {
+                    docRef = doc(db, 'artifacts', appId, 'public', 'data', 'plans', currentRoomId);
+                    document.getElementById('room-type-label').innerText = "共享空間:";
+                    document.getElementById('space-status').innerText = "同步協作中";
+                    document.getElementById('space-status').className = "font-bold text-gold-primary";
+                } else {
+                    docRef = doc(db, 'artifacts', appId, 'users', user.uid, 'planData', 'main');
+                    document.getElementById('room-type-label').innerText = "私密個人空間:";
+                    document.getElementById('space-status').innerText = "本地自動存檔";
+                }
+
+                // 註冊即時更新監聽
+                onSnapshot(docRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        weddingPlan = docSnap.data();
+                        weddingPlan.checklist = weddingPlan.checklist || [];
+                        weddingPlan.inspirations = weddingPlan.inspirations || [];
+                    } else {
+                        // 首次載入則寫入預設範本
+                        weddingPlan = JSON.parse(JSON.stringify(defaultWeddingPlan));
+                        saveToCloud();
+                    }
+                    renderApp();
+                    updateSyncBadge(true);
+                }, (error) => {
+                    console.error("讀取失敗: ", error);
+                    showToast("載入雲端資料失敗 ❌", "error");
+                    updateSyncBadge(false, "同步失敗");
+                });
+            }
+        });
+
+        // 儲存至雲端
+        async function saveToCloud() {
+            if (!currentUser) return;
+            updateSyncBadge(false, "同步中...");
+            try {
+                let docRef;
+                if (isSharedMode) {
+                    docRef = doc(db, 'artifacts', appId, 'public', 'data', 'plans', currentRoomId);
+                } else {
+                    docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'planData', 'main');
+                }
+                await setDoc(docRef, weddingPlan, { merge: true });
+                updateSyncBadge(true);
+            } catch (error) {
+                console.error("存檔失敗: ", error);
+                showToast("雲端儲存失敗", "error");
+                updateSyncBadge(false, "未儲存");
+            }
+        }
+
+        function updateSyncBadge(isSynced, message) {
+            const badge = document.getElementById('sync-status');
+            if (isSynced) {
+                badge.innerHTML = `<i class="fas fa-check-circle text-gold-primary mr-1.5"></i> 雲端已安全儲存`;
+                badge.className = "flex items-center text-beige-700 font-medium";
+            } else {
+                badge.innerHTML = `<i class="fas fa-circle-notch animate-spin text-beige-500 mr-1.5"></i> ${message || '正在儲存...'}`;
+                badge.className = "flex items-center text-beige-600 font-medium";
+            }
+        }
+
+        // 渲染整個 App 內容
+        function renderApp() {
+            renderCountdown();
+            renderTaskList();
+            renderInspirations();
+        }
+
+        // 1. 渲染倒數計時與大囍之日時間進度條
+        window.updateWeddingDate = function(val) {
+            weddingPlan.weddingDate = val;
+            saveToCloud();
+            renderCountdown();
+        };
+
+        function renderCountdown() {
+            const dateInput = document.getElementById('wedding-date');
+            const countdownText = document.getElementById('countdown-text');
+            const progressBar = document.getElementById('countdown-progress-bar');
+            const progressPercentText = document.getElementById('countdown-progress-percent');
+            
+            if (weddingPlan.weddingDate) {
+                dateInput.value = weddingPlan.weddingDate;
+                const weddingTime = new Date(weddingPlan.weddingDate).getTime();
+                const now = new Date().getTime();
+                const diffTime = weddingTime - now;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                // 定義標準婚期準備週期為 180 天
+                const totalPrepPeriod = 180;
+                let percent = 0;
+
+                if (diffDays > 0) {
+                    countdownText.innerHTML = `距離夢想婚禮還有 <span class="text-gold-primary font-bold text-sm">${diffDays}</span> 天 🌱`;
+                    // 計算籌備時間進度：剩餘越少天，完成進度百分比越高
+                    const elapsedDays = Math.max(0, totalPrepPeriod - diffDays);
+                    percent = Math.round((elapsedDays / totalPrepPeriod) * 100);
+                    percent = Math.min(100, Math.max(0, percent));
+                } else if (diffDays === 0) {
+                    countdownText.innerHTML = `✨ 恭喜！今天就是攜手共度一生的大日子！ ✨`;
+                    percent = 100;
+                } else {
+                    countdownText.innerHTML = `已於 <span class="text-beige-400 font-bold">${Math.abs(diffDays)}</span> 天前圓滿完成 🥂`;
+                    percent = 100;
+                }
+
+                progressBar.style.width = `${percent}%`;
+                progressPercentText.innerText = `進度: ${percent}%`;
+            } else {
+                countdownText.innerHTML = "請設定您的婚禮日期 🕊️";
+                progressBar.style.width = `0%`;
+                progressPercentText.innerText = `進度: 0%`;
+            }
+        }
+
+        window.filterTasks = function(category) {
+            activeTaskTab = category;
+            document.querySelectorAll('.task-tab-btn').forEach(btn => {
+                btn.className = "task-tab-btn px-3 py-1 text-xs rounded-full bg-white text-beige-600 hover:bg-beige-100 font-medium transition border border-beige-300 whitespace-nowrap";
+            });
+            const activeBtn = document.getElementById(`tab-task-${category}`);
+            if (activeBtn) {
+                activeBtn.className = "task-tab-btn px-3 py-1 text-xs rounded-full bg-beige-600 text-white font-medium transition whitespace-nowrap";
+            }
+            renderTaskList();
+        };
+
+        function renderTaskList() {
+            const container = document.getElementById('tasks-container');
+            container.innerHTML = '';
+
+            const filtered = weddingPlan.checklist.filter(item => {
+                if (activeTaskTab === 'all') return true;
+                return item.category === activeTaskTab;
+            });
+
+            // 計算準備總進度
+            const total = weddingPlan.checklist.length;
+            const completed = weddingPlan.checklist.filter(item => item.done).length;
+            const rate = total > 0 ? Math.round((completed / total) * 100) : 0;
+            
+            document.getElementById('completion-rate').innerText = `${rate}%`;
+            document.getElementById('completion-bar').style.width = `${rate}%`;
+            document.getElementById('completion-detail').innerText = `已完成 ${completed} / ${total} 個準備項目`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-beige-400">
+                        <i class="fas fa-search text-xl mb-2 text-beige-200"></i>
+                        <p class="text-xs">目前無此分類之準備事項</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const taskDiv = document.createElement('div');
+                taskDiv.className = `flex items-start justify-between p-3 rounded-xl border transition ${item.done ? 'bg-beige-50 border-beige-300 opacity-70' : 'bg-white border-beige-300/60 hover:border-beige-500'}`;
+                taskDiv.innerHTML = `
+                    <div class="flex items-start space-x-2.5 flex-1 min-w-0">
+                        <button onclick="toggleTask('${item.id}')" class="mt-0.5 text-base transition focus:outline-none ${item.done ? 'text-gold-primary' : 'text-beige-300 hover:text-gold-primary'}">
+                            <i class="${item.done ? 'fas fa-check-circle' : 'far fa-circle'}"></i>
+                        </button>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs font-semibold text-beige-800 ${item.done ? 'line-through text-beige-400' : ''}">${escapeHtml(item.task)}</h4>
+                            ${item.notes ? `<p class="text-[11px] text-beige-500 mt-0.5 leading-relaxed ${item.done ? 'line-through opacity-70' : ''}">${escapeHtml(item.notes)}</p>` : ''}
+                        </div>
+                    </div>
+                    <button onclick="deleteTask('${item.id}')" class="text-beige-300 hover:text-rose-500 p-1 rounded-full transition ml-1">
+                        <i class="far fa-trash-alt text-[10px]"></i>
+                    </button>
+                `;
+                container.appendChild(taskDiv);
+            });
+        }
+
+        window.toggleTask = function(id) {
+            const index = weddingPlan.checklist.findIndex(i => i.id === id);
+            if (index !== -1) {
+                weddingPlan.checklist[index].done = !weddingPlan.checklist[index].done;
+                saveToCloud();
+                renderTaskList();
+            }
+        };
+
+        window.deleteTask = function(id) {
+            weddingPlan.checklist = weddingPlan.checklist.filter(i => i.id !== id);
+            saveToCloud();
+            renderTaskList();
+            showToast("準備事項已刪除", "info");
+        };
+
+        window.openAddTaskModal = function() {
+            document.getElementById('task-modal-title').innerText = "新增準備事項";
+            document.getElementById('modal-task-name').value = '';
+            document.getElementById('modal-task-notes').value = '';
+            document.getElementById('task-modal').classList.remove('hidden');
+        };
+
+        window.closeTaskModal = function() {
+            document.getElementById('task-modal').classList.add('hidden');
+        };
+
+        window.saveTask = function() {
+            const name = document.getElementById('modal-task-name').value.trim();
+            const category = document.getElementById('modal-task-category').value;
+            const notes = document.getElementById('modal-task-notes').value.trim();
+
+            if (!name) {
+                showToast("⚠️ 請輸入準備事項名稱", "warning");
+                return;
+            }
+
+            const newTask = {
+                id: 'task-' + Date.now(),
+                category: category,
+                task: name,
+                done: false,
+                notes: notes
+            };
+
+            weddingPlan.checklist.push(newTask);
+            saveToCloud();
+            renderTaskList();
+            closeTaskModal();
+            showToast("成功加入準備事項！", "success");
+        };
+
+        window.filterInspirations = function(category) {
+            activeInspTab = category;
+            document.querySelectorAll('.insp-tab-btn').forEach(btn => {
+                btn.className = "insp-tab-btn pb-2 px-1 text-sm font-medium text-beige-500 hover:text-beige-600 transition whitespace-nowrap";
+            });
+            
+            const activeBtn = document.getElementById(`tab-insp-${category}`);
+            if (activeBtn) {
+                activeBtn.className = "insp-tab-btn pb-2 px-1 text-sm font-bold border-b-2 border-beige-600 text-beige-600 transition whitespace-nowrap";
+            }
+            renderInspirations();
+        };
+
+        function renderInspirations() {
+            const grid = document.getElementById('inspirations-grid');
+            grid.innerHTML = '';
+
+            const filtered = weddingPlan.inspirations.filter(item => {
+                if (activeInspTab === 'all') return true;
+                return item.category === activeInspTab;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-2 text-center py-16 text-beige-400">
+                        <i class="far fa-images text-3xl mb-2 text-beige-200"></i>
+                        <p class="text-xs">這個分類中還沒有上傳參考靈感喔！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl overflow-hidden border border-beige-300/40 hover:shadow-md transition duration-300 flex flex-col group";
+                
+                let tagText = "📸 拍攝";
+                let tagColor = "bg-[#fcf7ee] text-gold-dark";
+                if (item.category === 'color') {
+                    tagText = "🎨 色調";
+                    tagColor = "bg-[#f5eae1] text-[#9c6644]";
+                } else if (item.category === 'makeup') {
+                    tagText = "💄 妝髮";
+                    tagColor = "bg-[#fdf4f5] text-[#b85c6c]";
+                }
+
+                card.innerHTML = `
+                    <div class="relative overflow-hidden aspect-[4/3] bg-beige-50 flex items-center justify-center">
+                        <img src="${item.image || 'https://placehold.co/400x300/fcfaf7/a89480?text=No+Image'}" alt="靈感參考圖" class="object-cover w-full h-full group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/400x300/fcfaf7/a89480?text=Image+Load+Error'">
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[9px] font-bold ${tagColor} shadow-sm z-10">
+                            ${tagText}
+                        </span>
+                        <button onclick="deleteInspiration('${item.id}')" class="absolute top-3 right-3 bg-white/90 hover:bg-rose-500 hover:text-white text-beige-600 p-1.5 rounded-full shadow transition z-10">
+                            <i class="far fa-trash-alt text-[10px]"></i>
+                        </button>
+                    </div>
+                    <div class="p-3.5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-beige-800 text-xs mb-1">${escapeHtml(item.title)}</h4>
+                            <p class="text-[11px] text-beige-500 leading-relaxed">${escapeHtml(item.notes || '暫無描述方向')}</p>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        window.deleteInspiration = function(id) {
+            weddingPlan.inspirations = weddingPlan.inspirations.filter(i => i.id !== id);
+            saveToCloud();
+            renderInspirations();
+            showToast("參考靈感卡已移除", "info");
+        };
+
+        window.openAddInspirationModal = function() {
+            document.getElementById('modal-insp-title').value = '';
+            document.getElementById('modal-insp-url').value = '';
+            document.getElementById('modal-insp-notes').value = '';
+            selectedFileBase64 = '';
+            document.getElementById('modal-insp-file').value = '';
+            
+            document.getElementById('file-upload-preview-container').classList.add('hidden');
+            document.getElementById('file-upload-placeholder').classList.remove('hidden');
+            
+            setImgSourceMode('upload');
+            document.getElementById('inspiration-modal').classList.remove('hidden');
+        };
+
+        window.closeInspirationModal = function() {
+            document.getElementById('inspiration-modal').classList.add('hidden');
+        };
+
+        window.setImgSourceMode = function(mode) {
+            imageSourceMode = mode;
+            const btnUpload = document.getElementById('btn-upload-mode');
+            const btnUrl = document.getElementById('btn-url-mode');
+            const divUpload = document.getElementById('div-upload-source');
+            const divUrl = document.getElementById('div-url-source');
+
+            if (mode === 'upload') {
+                btnUpload.className = "flex-1 py-1.5 text-xs font-bold text-beige-600 bg-beige-100 transition";
+                btnUrl.className = "flex-1 py-1.5 text-xs font-bold text-beige-500 bg-white transition";
+                divUpload.classList.remove('hidden');
+                divUrl.classList.add('hidden');
+            } else {
+                btnUpload.className = "flex-1 py-1.5 text-xs font-bold text-beige-500 bg-white transition";
+                btnUrl.className = "flex-1 py-1.5 text-xs font-bold text-beige-600 bg-beige-100 transition";
+                divUpload.classList.add('hidden');
+                divUrl.classList.remove('hidden');
+            }
+        };
+
+        // 前端智慧照片壓縮：完美將大照片縮減至合適大小，防止超出 document limits
+        window.handleFileSelect = function(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            if (!file.type.match('image.*')) {
+                showToast("⚠️ 請選擇正確的圖片檔案", "warning");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 320;
+                    const MAX_HEIGHT = 320;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_WIDTH) {
+                            height *= MAX_WIDTH / width;
+                            width = MAX_WIDTH;
+                        }
+                    } else {
+                        if (height > MAX_HEIGHT) {
+                            width *= MAX_HEIGHT / height;
+                            height = MAX_HEIGHT;
+                        }
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                    selectedFileBase64 = dataUrl;
+
+                    document.getElementById('file-upload-preview').src = dataUrl;
+                    document.getElementById('file-upload-name').innerText = file.name;
+                    document.getElementById('file-upload-preview-container').classList.remove('hidden');
+                    document.getElementById('file-upload-placeholder').classList.add('hidden');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.saveInspiration = function() {
+            const title = document.getElementById('modal-insp-title').value.trim();
+            const category = document.getElementById('modal-insp-category').value;
+            const notes = document.getElementById('modal-insp-notes').value.trim();
+            let imageUrl = '';
+
+            if (!title) {
+                showToast("⚠️ 請填寫靈感參考主題", "warning");
+                return;
+            }
+
+            if (imageSourceMode === 'upload') {
+                if (!selectedFileBase64) {
+                    showToast("⚠️ 請選擇欲上傳的照片", "warning");
+                    return;
+                }
+                imageUrl = selectedFileBase64;
+            } else {
+                imageUrl = document.getElementById('modal-insp-url').value.trim();
+                if (!imageUrl) {
+                    showToast("⚠️ 請貼上圖片 URL 連結", "warning");
+                    return;
+                }
+            }
+
+            const newInspiration = {
+                id: 'insp-' + Date.now(),
+                category: category,
+                title: title,
+                image: imageUrl,
+                notes: notes
+            };
+
+            weddingPlan.inspirations.push(newInspiration);
+            saveToCloud();
+            renderInspirations();
+            closeInspirationModal();
+            showToast("參考靈感卡已新增！", "success");
+        };
+
+        window.generateShareLink = function() {
+            if (isSharedMode) {
+                copyUrlToClipboard(window.location.href);
+                return;
+            }
+
+            const sharedId = 'hall-' + Math.random().toString(36).substring(2, 9);
+            
+            let targetUrl = `${window.location.origin}${window.location.pathname}?id=${sharedId}`;
+            if (window.location.href.startsWith('blob:')) {
+                targetUrl = `https://yanhui-wedding.web.app/?id=${sharedId}`; 
+            }
+
+            updateSyncBadge(false, "正在部署協作空間...");
+            
+            const publicDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'plans', sharedId);
+            setDoc(publicDocRef, weddingPlan).then(() => {
+                isSharedMode = true;
+                currentRoomId = sharedId;
+                
+                const isBlob = window.location.protocol === 'blob:' || window.location.href.startsWith('blob:');
+                if (!isBlob) {
+                    try {
+                        window.history.pushState({}, '', `?id=${sharedId}`);
+                    } catch (historyError) {
+                        console.warn("沙盒環境跳過 pushState：", historyError);
+                    }
+                }
+
+                // 更新上方狀態卡片
+                document.getElementById('room-type-label').innerText = "共享空間:";
+                document.getElementById('space-status').innerText = "同步協作中";
+                document.getElementById('space-status').className = "font-bold text-gold-primary";
+
+                copyUrlToClipboard(targetUrl);
+                showToast("✨ 成功建立共享網址並已複製！您可以直接傳給老師共同編輯囉！", "success");
+            }).catch(err => {
+                console.error("生成共享失敗", err);
+                showToast("建立共享失敗，請稍後重試", "error");
+            });
+        };
+
+        function copyUrlToClipboard(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+        }
+
+        // 萬用 XSS 保護過濾器
+        function escapeHtml(string) {
+            if (!string) return '';
+            return String(string).replace(/[&<>"']/g, function(s) {
+                return {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                }[s];
+            });
+        }
+
+        // 動態彈性 Toast
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.innerText = message;
+            
+            if (type === 'success') {
+                toastIcon.innerHTML = `<i class="fas fa-check-circle text-beige-100"></i>`;
+                toast.firstElementChild.className = "glass-card bg-beige-600 text-white px-5 py-2.5 rounded-full flex items-center space-x-2 shadow-xl border border-beige-300";
+            } else if (type === 'warning') {
+                toastIcon.innerHTML = `<i class="fas fa-exclamation-triangle text-amber-100"></i>`;
+                toast.firstElementChild.className = "glass-card bg-amber-600 text-white px-5 py-2.5 rounded-full flex items-center space-x-2 shadow-xl border border-amber-300";
+            } else {
+                toastIcon.innerHTML = `<i class="fas fa-info-circle text-gray-100"></i>`;
+                toast.firstElementChild.className = "glass-card bg-gray-600 text-white px-5 py-2.5 rounded-full flex items-center space-x-2 shadow-xl border border-gray-400";
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // 漂浮粒子特效 (改為金光、星芒與溫暖花瓣)
+        function createLeaves() {
+            const container = document.getElementById('leaf-container');
+            const icons = ['fa-sparkles', 'fa-heart', 'fa-star', 'fa-seedling'];
+            const colors = ['text-gold-light', 'text-gold-primary', 'text-beige-300', 'text-beige-400'];
+            
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('i');
+                const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                particle.className = `fas ${randomIcon} ${randomColor} leaf-particle`;
+                particle.style.left = `${Math.random() * 100}vw`;
+                
+                const duration = 12 + Math.random() * 8;
+                const delay = Math.random() * -15;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                const scale = 0.3 + Math.random() * 0.5;
+                particle.style.transform = `scale(${scale})`;
+                
+                container.appendChild(particle);
+            }
+        }
+    </script>
+</body>
+</html>
